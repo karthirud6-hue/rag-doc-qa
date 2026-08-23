@@ -1,0 +1,13 @@
+# Virtual environment
+venv/
+
+# Secrets (API keys) - never commit this
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated vector store (rebuildable from a PDF, no need to version it)
+storage/*.faiss
+storage/*.json

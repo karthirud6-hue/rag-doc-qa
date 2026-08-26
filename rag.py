@@ -24,12 +24,16 @@ information. To stop that, we do TWO things:
 import os
 import re
 
-import truststore
-
 # See embed_store.py for why this is needed: on some Windows machines,
 # Python's bundled CA list rejects certificates that Windows itself
 # trusts, which would otherwise break the call to Groq's API below.
-truststore.inject_into_ssl()
+# Only installed/needed on machines with this problem, so we skip it
+# quietly everywhere else - e.g. on Streamlit Cloud's Linux servers.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 import requests
 from dotenv import load_dotenv

@@ -21,14 +21,19 @@ the chunks most likely to contain the answer.
 import json
 import os
 
-import truststore
-
 # Some Windows machines (antivirus/corporate proxies doing HTTPS
 # inspection) present certificates that Python's bundled CA list
-# rejects, even though Windows itself trusts them. This makes Python
-# use Windows' own certificate trust store instead, so downloading the
-# embedding model below doesn't fail with an SSL error.
-truststore.inject_into_ssl()
+# rejects, even though Windows itself trusts them. truststore makes
+# Python use Windows' own certificate trust store instead, so
+# downloading the embedding model below doesn't fail with an SSL
+# error. It's only needed on machines with this problem (and only
+# installed as an optional dependency), so we skip it quietly
+# everywhere else - e.g. on Streamlit Cloud's Linux servers.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 import faiss
 import numpy as np

@@ -106,7 +106,13 @@ def call_groq(prompt):
     }
 
     response = requests.post(GROQ_API_URL, headers=headers, json=payload, timeout=30)
-    response.raise_for_status()  # raises an error if the request failed
+    if not response.ok:
+        # Turn Groq's error response into a readable message instead of a
+        # bare crash, so the problem shows up right in the app/terminal
+        # instead of only in server logs.
+        raise RuntimeError(
+            f"Groq API request failed (HTTP {response.status_code}): {response.text}"
+        )
 
     data = response.json()
     content = data["choices"][0]["message"]["content"]

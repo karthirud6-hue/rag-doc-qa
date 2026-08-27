@@ -189,3 +189,4 @@ code) can be added there too.
 likely a scanned image with no real text layer (pypdf can only read
 actual text, not pictures of text). You'd need OCR for that, which is
 outside this project's scope.
+##AUTHOR - RUDHRA KARTHIKEYAN

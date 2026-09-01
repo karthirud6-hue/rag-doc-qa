@@ -189,5 +189,5 @@ code) can be added there too.
 **"No extractable text found" when processing a PDF:** the PDF is
 likely a scanned image with no real text layer (pypdf can only read
 actual text, not pictures of text). You'd need OCR for that, which is
-outside this project's scope.
+outside this project's scope. This is my AI Internship's training project.
 ## AUTHOR - RUDHRA KARTHIKEYAN
